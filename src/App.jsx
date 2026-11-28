@@ -1,21 +1,58 @@
 import React from 'react'
+import { RouterProvider, createBrowserRouter } from 'react-router-dom'
 import { About, Cart, Checkout, Error, HomeLayout, Landing, Login, Orders, Products, Register, SingleProduct } from './pages'
+
+const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <HomeLayout />,
+    errorElement: <Error />,
+    children: [
+      {
+        index: true,
+        element: <Landing />
+      },
+      {
+        path: 'products',
+        element: <Products />
+      },
+      {
+        path: 'products:id',
+        element: <SingleProduct />
+      },
+      {
+        path: 'cart',
+        element: <Cart />
+      },
+      {
+        path: 'about',
+        element: <About />
+      },
+      {
+        path: 'checkout',
+        element: <Checkout />
+      },
+      {
+        path: 'orders',
+        element: <Orders />
+      },
+    ]
+  },
+  {
+    path: '/login',
+    element: <Login />,
+    errorElement: <Error />
+  },
+  {
+    path: '/register',
+    element: <Register />,
+    errorElement: <Error />
+  },
+])
 
 function App() {
   return (
-    <div className="min-h-screen bg-base-200 flex items-center justify-center">
-      <div className="card bg-base-100 w-96 shadow-xl">
-        <div className="card-body">
-          <h2 className="card-title">DaisyUI is working!</h2>
-          <p>Tailwind CSS and DaisyUI are installed.</p>
-
-          <div className="card-actions justify-end">
-            <button className="btn btn-primary">Get Started</button>
-            <button className="btn btn-outline">Learn More</button>
-          </div>
-        </div>
-      </div>
-    </div>
+    <RouterProvider router={router} />
   )
 }
 
