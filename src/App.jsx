@@ -1,6 +1,12 @@
 import React from 'react'
-import { RouterProvider, createBrowserRouter } from 'react-router-dom'
-import { About, Cart, Checkout, Error, HomeLayout, Landing, Login, Orders, Products, Register, SingleProduct } from './pages'
+import { RouterProvider, createBrowserRouter } from 'react-router-dom';
+import { About, Cart, Checkout, Error, HomeLayout, Landing, Login, Orders, Products, Register, SingleProduct } from './pages';
+import { ErrorElement } from './components';
+
+// LOADERS
+import { loader as landingLoader } from './pages/Landing';
+
+// ACTIONS
 
 const router = createBrowserRouter([
   {
@@ -10,7 +16,9 @@ const router = createBrowserRouter([
     children: [
       {
         index: true,
-        element: <Landing />
+        element: <Landing />,
+        errorElement: < ErrorElement />,
+        loader: landingLoader,
       },
       {
         path: 'products',
