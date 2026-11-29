@@ -2,9 +2,14 @@
 @plugin "@tailwindcss/typography";
 @plugin "daisyui";
 
+/* THEME */
+@plugin "daisyui" {
+    themes: winter --default, dracula;
+}
+
 /* CUSTOM COMPONENT */
 @layer components {
     .align-element {
-        @apply mx-auto max-w-6xl px-8
+        @apply mx-auto max-w-6xl px-8;
     }
 }
