@@ -1,5 +1,6 @@
 import React from 'react'
 import { Link, useLoaderData } from 'react-router-dom'
+import { formatPrice } from '../utils';
 
 function ProductsGrid() {
     const { products } = useLoaderData();
@@ -8,6 +9,7 @@ function ProductsGrid() {
         <div className='pt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3'>
             {products.map((product) => {
                 const { title, price, image } = product.attributes;
+                const dollarsAmount = formatPrice(price)
 
                 return (
                     <Link key={product.id} to={`/products/${product.id}`}
@@ -20,7 +22,7 @@ function ProductsGrid() {
                                 {title}
                             </h2>
                             <span className='text-secondary'>
-                                {price}
+                                {dollarsAmount}
                             </span>
                         </div>
                     </Link>
