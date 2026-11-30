@@ -6,6 +6,7 @@ import { ErrorElement } from './components';
 // LOADERS
 import { loader as landingLoader } from './pages/Landing';
 import { loader as singleProductLoader } from './pages/SingleProduct';
+import { loader as ProductsLoader } from './pages/Products';
 
 // ACTIONS
 
@@ -23,7 +24,9 @@ const router = createBrowserRouter([
       },
       {
         path: 'products',
-        element: <Products />
+        element: <Products />,
+        errorElement: <ErrorElement />,
+        loader: ProductsLoader,
       },
       {
         path: 'products/:id',
