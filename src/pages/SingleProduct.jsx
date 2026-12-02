@@ -4,6 +4,9 @@ import { formatPrice, customFetch, generateAmountOptions } from '../utils';
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
 
+import { useDispatch } from 'react-redux';
+import { addItem } from '../features/cart/cartSlice';
+
 // LOADER (FETCH SINGLE PRODUCT)
 export const loader = async ({ params }) => {
     const response = await customFetch(`/products/${params.id}`)
@@ -24,6 +27,24 @@ function SingleProduct() {
 
     const handleAmount = (e) => {
         setAmount(parseInt(e.target.value));
+    }
+
+    // ADD TO CART FUNCTIONALITY
+    const cartProduct = {
+        cartId: product.id + productColor,
+        productId: product.id,
+        image,
+        title,
+        price,
+        company,
+        productColor,
+        amount,
+    }
+
+    const dispatch = useDispatch();
+
+    const addToCart = () => {
+        dispatch(addItem({ product: cartProduct }))
     }
 
     return (
@@ -83,7 +104,7 @@ function SingleProduct() {
 
                     {/* CART BUTTON */}
                     <div className="mt-10">
-                        <button className='btn btn-secondary btn-md' onClick={() => console.log('added to cart')}>
+                        <button className='btn btn-secondary btn-md' onClick={addToCart}>
                             Add to bag
                         </button>
                     </div>
