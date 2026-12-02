@@ -5,12 +5,19 @@ function PaginationContainer() {
     const { meta } = useLoaderData();
     const { pageCount, page } = meta.pagination;
 
+    // PAGINATION
     const pages = Array.from({ length: pageCount }, (_, index) => {
         return index + 1;
     })
 
+    // PAGINATION FUNCTIONALITY
+    const { search, pathname } = useLocation();
+    const navigate = useNavigate();
+
     const handlePageChange = (pageNumber) => {
-        console.log(pageNumber);
+        const searchParams = new URLSearchParams(search);
+        searchParams.set('page', pageNumber);
+        navigate(`${pathname}?${searchParams.toString()}`)
     }
     // IF THERE IS ONLY ONE PAGE
     if (pageCount < 2) return null;
@@ -19,7 +26,10 @@ function PaginationContainer() {
         <div className='mt-16 flex justify-end'>
             <div className="join">
                 <button className='btn btn-xs sm:btn-md join-item' onClick={() => {
-                    handlePageChange('prev');
+                    // PREV PAGE FUNCTIONALITY
+                    let prevPage = page - 1;
+                    if (prevPage < 1) prevPage = pageCount
+                    handlePageChange(prevPage);
                 }}>
                     Prev
                 </button>
@@ -33,7 +43,10 @@ function PaginationContainer() {
                     )
                 })}
                 <button className='btn btn-xs sm:btn-md join-item' onClick={() => {
-                    handlePageChange('next');
+                    // PREV PAGE FUNCTIONALITY
+                    let nextPage = page + 1;
+                    if (nextPage > pageCount) nextPage = 1;
+                    handlePageChange(nextPage);
                 }}>
                     Next
                 </button>
