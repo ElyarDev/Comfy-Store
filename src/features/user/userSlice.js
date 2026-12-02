@@ -1,9 +1,24 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { toast } from "react-toastify";
 
+// THEMES
+const themes = {
+    winter: 'winter',
+    dracula: 'dracula'
+}
+
+const getThemeFromLocalStorage = () => {
+    const theme = localStorage.getItem('theme') || themes.winter;
+    // SETTING HTML ATTRIBUTE
+    document.documentElement.setAttribute('data-theme', theme);
+
+    return theme;
+}
+
+// USER SLICE
 const initialState = {
     user: { username: 'elyar' },
-    theme: 'dracula',
+    theme: getThemeFromLocalStorage(),
 }
 
 const userSlice = createSlice({
@@ -17,7 +32,12 @@ const userSlice = createSlice({
             console.log('logout');
         },
         toggleTheme: (state) => {
-            console.log('toggle theme');
+            const { dracula, winter } = themes;
+            state.theme = state.theme === dracula ? winter : dracula;
+            // SETTING HTML ATTRIBUTE
+            document.documentElement.setAttribute('data-theme', state.theme);
+
+            localStorage.setItem('theme', state.theme);
         },
     }
 })
