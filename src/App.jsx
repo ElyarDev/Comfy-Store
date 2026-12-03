@@ -2,6 +2,7 @@ import React from 'react'
 import { RouterProvider, createBrowserRouter } from 'react-router-dom';
 import { About, Cart, Checkout, Error, HomeLayout, Landing, Login, Orders, Products, Register, SingleProduct } from './pages';
 import { ErrorElement } from './components';
+import { store } from './store';
 
 // LOADERS
 import { loader as landingLoader } from './pages/Landing';
@@ -10,6 +11,7 @@ import { loader as ProductsLoader } from './pages/Products';
 
 // ACTIONS
 import { action as registerAction } from './pages/Register';
+import { action as loginAction } from './pages/Login';
 
 const router = createBrowserRouter([
   {
@@ -56,7 +58,8 @@ const router = createBrowserRouter([
   {
     path: '/login',
     element: <Login />,
-    errorElement: <Error />
+    errorElement: <Error />,
+    action: loginAction(store),
   },
   {
     path: '/register',
