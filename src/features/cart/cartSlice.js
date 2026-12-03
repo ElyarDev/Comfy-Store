@@ -70,7 +70,7 @@ const cartSlice = createSlice({
 
             state.orderTotal = state.cartTotal + state.tax + state.shipping;
 
-            // SAVING IN LOCAL STORAGE
+            // SAVING CART TOTAL IN LOCAL STORAGE
             localStorage.setItem('cart', JSON.stringify(state));
         }
     }
