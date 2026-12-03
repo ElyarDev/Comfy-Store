@@ -8,6 +8,7 @@ import { store } from './store';
 import { loader as landingLoader } from './pages/Landing';
 import { loader as singleProductLoader } from './pages/SingleProduct';
 import { loader as ProductsLoader } from './pages/Products';
+import { loader as checkoutLoader } from './pages/Checkout';
 
 // ACTIONS
 import { action as registerAction } from './pages/Register';
@@ -47,7 +48,8 @@ const router = createBrowserRouter([
       },
       {
         path: 'checkout',
-        element: <Checkout />
+        element: <Checkout />,
+        loader: checkoutLoader(store),
       },
       {
         path: 'orders',

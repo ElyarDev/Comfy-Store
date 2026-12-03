@@ -21,7 +21,7 @@ const getThemeFromLocalStorage = () => {
 
 // USER SLICE
 const initialState = {
-    user: getThemeFromLocalStorage(),
+    user: getUserFromLocalStorage(),
     theme: getThemeFromLocalStorage(),
 }
 
