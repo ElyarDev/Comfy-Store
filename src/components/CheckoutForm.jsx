@@ -36,7 +36,7 @@ export const action = (store) => async ({ request }) => {
         const errorMessage = error?.response?.data?.error?.message || 'thre was an error placing your order';
         toast.error(errorMessage);
 
-        if (error.response.status === 401) return redirect('/login');
+        if (error.response.status === 401 || 403) return redirect('/login');
         return null;
     }
 }
