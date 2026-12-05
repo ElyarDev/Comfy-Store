@@ -33,8 +33,16 @@ export const loader = (store) => async ({ request }) => {
 }
 
 function Orders() {
+    const { meta } = useLoaderData()
+    if (meta.pagination.total < 1) {
+        return <SectionTitle text='please make an order' />
+    }
     return (
-        <h1 className='text-4xl'>Orders</h1>
+        <>
+            <SectionTitle text='Your orders' />
+            <OrdersList />
+            <PaginationContainer />
+        </>
     )
 }
 
